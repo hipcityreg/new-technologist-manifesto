@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The New Technologist Manifesto</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0c0c0c;
+            --text: #e8e8e8;
+            --text-dim: rgba(232, 232, 232, 0.15);
+            --accent: #e8e8e8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'EB Garamond', Georgia, serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 0;
+        }
+
+        .hero-label {
+            font-size: 0.875rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1s ease forwards 0.3s;
+            margin-bottom: 3rem;
+            color: rgba(232, 232, 232, 0.5);
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 1s ease forwards 0.6s;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+            font-weight: 400;
+            font-style: italic;
+            margin-top: 2rem;
+            color: rgba(232, 232, 232, 0.6);
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1s ease forwards 0.9s;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        .section {
+            padding: 15vh 0;
+            border-top: 1px solid rgba(232, 232, 232, 0.1);
+        }
+
+        .section:first-of-type {
+            border-top: none;
+        }
+
+        /* Text reveal */
+        .reveal-text {
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            font-weight: 400;
+            line-height: 1.5;
+            letter-spacing: -0.01em;
+        }
+
+        .reveal-text .word {
+            display: inline-block;
+            opacity: 0.06;
+            transition: opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal-text .word.visible {
+            opacity: 1;
+        }
+
+        .reveal-text em {
+            font-style: italic;
+        }
+
+        /* Principle sections */
+        .principle {
+            padding: 30vh 0;
+        }
+
+        .principle-number {
+            font-size: 0.875rem;
+            letter-spacing: 0.15em;
+            color: rgba(232, 232, 232, 0.4);
+            margin-bottom: 2rem;
+        }
+
+        .principle-text {
+            font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+            font-weight: 400;
+            line-height: 1.55;
+        }
+
+        .principle-text .word {
+            display: inline-block;
+            opacity: 0.06;
+            transition: opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .principle-text .word.visible {
+            opacity: 1;
+        }
+
+        /* Quote */
+        .quote-section {
+            padding: 25vh 0;
+        }
+
+        .big-quote {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .big-quote .word {
+            display: inline-block;
+            opacity: 0.06;
+            transition: opacity 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .big-quote .word.visible {
+            opacity: 1;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 10vh 0;
+            text-align: center;
+            border-top: 1px solid rgba(232, 232, 232, 0.1);
+        }
+
+        .footer-link {
+            font-size: 1.125rem;
+            color: var(--text);
+            text-decoration: none;
+            padding-bottom: 2px;
+            border-bottom: 1px solid rgba(232, 232, 232, 0.4);
+            transition: border-color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            border-color: var(--text);
+        }
+
+        .footer-author {
+            margin-top: 3rem;
+            font-size: 0.875rem;
+            color: rgba(232, 232, 232, 0.4);
+        }
+
+        /* Progress line */
+        .progress {
+            position: fixed;
+            left: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 100px;
+            background: rgba(232, 232, 232, 0.1);
+        }
+
+        .progress-fill {
+            width: 100%;
+            height: 0%;
+            background: var(--text);
+            transition: height 0.1s ease;
+        }
+
+        @media (max-width: 768px) {
+            .progress {
+                display: none;
+            }
+
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .principle {
+                padding: 20vh 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <main class="container">
+        <header class="hero">
+            <p class="hero-label">A Manifesto</p>
+            <h1 class="hero-title">The New Technologist</h1>
+            <p class="hero-subtitle">Fifteen principles for those who believe technology exists to expand human potential.</p>
+        </header>
+
+        <section class="section">
+            <p class="reveal-text" data-reveal>
+                The industry's incentives are oriented toward <em>individual wealth accumulation</em> at the expense of <em>collective progress</em>. This manifesto exists as a counterforce.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">01</p>
+            <p class="principle-text" data-reveal>
+                The new technologist is not ashamed of working in technology. They view it as a joy and a privilege. They approach work with genuine intensity rather than irony.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">02</p>
+            <p class="principle-text" data-reveal>
+                We build the capability landscape—expanding individual potential, reducing instances where talented people never access tools suited to their abilities.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">03</p>
+            <p class="principle-text" data-reveal>
+                We reject the cult of the founder. Progress requires collective effort, not individual idolatry. Meaningful technological domains matter more than personalities.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">04</p>
+            <p class="principle-text" data-reveal>
+                Four forces are reshaping technology. Hardware and spatial computing shift what contains software. AI and cryptography shift what software fundamentally is.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">05</p>
+            <p class="principle-text" data-reveal>
+                We care deeply about food production, housing, and transportation. These are the foundations upon which all other progress is built.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">06</p>
+            <p class="principle-text" data-reveal>
+                We illuminate influence. Make people aware of how technologies and media shape their thoughts, behaviors, and beliefs. Transparency is liberation.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">07</p>
+            <p class="principle-text" data-reveal>
+                Major human efforts need a creative director. Nuclear energy, cryptography, space exploration—critical initiatives suffer from perception problems. Narrative work is technical work.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">08</p>
+            <p class="principle-text" data-reveal>
+                Current social media practices will one day be viewed like historical health misconceptions. We advocate for cultural awakening paired with better product design.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">09</p>
+            <p class="principle-text" data-reveal>
+                The industry optimizes for individual wealth. We optimize for collective advancement—knowing that sustainable individual success follows from it.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">10</p>
+            <p class="principle-text" data-reveal>
+                Technologists rarely articulate their core beliefs. This silence allows others to define the narrative. Speak clearly about what you stand for.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">11</p>
+            <p class="principle-text" data-reveal>
+                We build products that help users understand their own patterns. Technology should increase self-knowledge, not exploit cognitive vulnerabilities.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">12</p>
+            <p class="principle-text" data-reveal>
+                Some technologies require decades of sustained belief. Nuclear energy and space exploration represent civilizational capabilities we cannot afford to abandon.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">13</p>
+            <p class="principle-text" data-reveal>
+                Understanding paradigm shifts is prerequisite to meaningful contribution. Know what is changing and why before you build.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">14</p>
+            <p class="principle-text" data-reveal>
+                Passion without competence is noise. We pair genuine intensity with deep expertise. Skill earns the right to conviction.
+            </p>
+        </section>
+
+        <section class="principle">
+            <p class="principle-number">15</p>
+            <p class="principle-text" data-reveal>
+                Be the counterforce. Against cynicism. Against short-termism. Against the reduction of technology to mere wealth extraction.
+            </p>
+        </section>
+
+        <section class="quote-section">
+            <blockquote class="big-quote" data-reveal>
+                This is the new technologist.
+            </blockquote>
+        </section>
+
+        <footer class="footer">
+            <a href="https://hipcityreg.substack.com/p/belief-and-progress-the-new-technologist" class="footer-link" target="_blank">Read the full essay</a>
+            <p class="footer-author">Reggie James</p>
+        </footer>
+    </main>
+
+    <script>
+        // Wrap words in spans for reveal effect
+        function wrapWords() {
+            document.querySelectorAll('[data-reveal]').forEach(el => {
+                const html = el.innerHTML;
+                const wrapped = html.replace(/(\S+)/g, '<span class="word">$1</span>');
+                el.innerHTML = wrapped;
+            });
+        }
+
+        // Reveal words based on scroll position
+        function revealOnScroll() {
+            document.querySelectorAll('[data-reveal]').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+
+                // Calculate how far through the viewport the element is
+                const elementTop = rect.top;
+                const elementHeight = rect.height;
+                const elementCenter = elementTop + elementHeight / 2;
+
+                // Wider reveal range for slower, more dramatic effect
+                const revealStart = windowHeight * 0.95;
+                const revealEnd = windowHeight * 0.15;
+
+                const words = el.querySelectorAll('.word');
+                const totalWords = words.length;
+
+                words.forEach((word, index) => {
+                    // Calculate the scroll position at which this word should reveal
+                    // Using eased progress for more dramatic pacing
+                    const linearProgress = index / totalWords;
+                    const wordRevealPoint = revealStart - (revealStart - revealEnd) * linearProgress;
+
+                    if (elementCenter < wordRevealPoint) {
+                        word.classList.add('visible');
+                    } else {
+                        word.classList.remove('visible');
+                    }
+                });
+            });
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('progressFill').style.height = progress + '%';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            wrapWords();
+            revealOnScroll();
+        });
+
+        // Throttled scroll handler
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    revealOnScroll();
+                    updateProgress();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+    </script>
+</body>
+</html>
